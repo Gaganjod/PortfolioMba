@@ -61,12 +61,51 @@ export function ExpertiseSection() {
               <span className="font-mono-tabular text-[11px] tracking-[0.2em] text-slate-400 uppercase">
                 FP&amp;A Capability Topology
               </span>
-              <span className="font-mono-tabular text-[11px] text-cyan-400">
+              <span className="font-mono-tabular text-[10px] text-cyan-400 sm:text-[11px]">
                 6 INTERLOCKED DISCIPLINES
               </span>
             </div>
 
-            <div className="relative mt-4 aspect-[16/11] w-full min-h-[290px]">
+            {/* Mobile-First Touch Node Topology (< 640px) */}
+            <div className="mt-4 grid grid-cols-2 gap-2.5 sm:hidden">
+              {skillCategories.map((cat) => {
+                const isSelected = cat.id === selected.id;
+                const linked = isConnected(cat.id);
+                return (
+                  <button
+                    key={cat.id}
+                    type="button"
+                    onClick={() => setSelectedId(cat.id)}
+                    className={`flex min-h-[68px] flex-col justify-between rounded-2xl border p-3 text-left transition-all ${
+                      isSelected
+                        ? 'border-cyan-400/80 bg-[#0b1734]/95 shadow-[0_0_24px_rgba(34,211,238,0.28)]'
+                        : linked
+                          ? 'border-blue-400/45 bg-slate-900/80'
+                          : 'border-slate-800/90 bg-slate-950/75 opacity-75'
+                    }`}
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-mono-tabular text-[10px] tracking-[0.14em] text-slate-400">
+                        {cat.code}
+                      </span>
+                      <span
+                        className="h-2 w-2 rounded-full"
+                        style={{
+                          backgroundColor: cat.accentColor,
+                          boxShadow: isSelected ? `0 0 10px ${cat.accentColor}` : 'none',
+                        }}
+                      />
+                    </div>
+                    <p className="font-display mt-1.5 text-xs font-bold leading-snug text-white">
+                      {cat.title}
+                    </p>
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Spatial SVG Constellation (>= 640px) */}
+            <div className="relative mt-4 hidden aspect-[16/11] w-full min-h-[290px] sm:block">
               {/* SVG Connection Matrix */}
               <svg
                 viewBox="0 0 100 100"

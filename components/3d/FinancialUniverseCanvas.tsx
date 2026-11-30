@@ -40,11 +40,15 @@ export function FinancialUniverseCanvas() {
   }
 
   return (
-    <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+    <div
+      className="pointer-events-none absolute inset-0"
+      style={{ touchAction: 'pan-y' }}
+      aria-hidden="true"
+    >
       <Canvas
         dpr={isMobile ? [1, 1.5] : [1, 2]}
         camera={{
-          position: [0, 0.22, isMobile ? 7.9 : 6.45],
+          position: [0, 0.22, isMobile ? 8.6 : 6.45],
           fov: 42,
           near: 0.1,
           far: 60,

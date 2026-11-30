@@ -24,6 +24,8 @@
     color: var(--text-primary);
     color-scheme: dark;
     scroll-behavior: smooth;
+    overscroll-behavior-x: none;
+    -webkit-text-size-adjust: 100%;
   }
 
   body {
@@ -31,8 +33,15 @@
     color: var(--text-primary);
     font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
     overflow-x: hidden;
+    overscroll-behavior-x: none;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  a,
+  button {
+    touch-action: manipulation;
   }
 
   ::selection {

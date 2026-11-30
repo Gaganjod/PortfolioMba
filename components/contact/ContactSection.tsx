@@ -246,7 +246,7 @@ export function ContactSection() {
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="Enter Name"
-                      className="w-full rounded-xl border border-slate-700/80 bg-slate-950/75 px-4 py-3 text-sm text-white placeholder:text-slate-500 transition focus:border-cyan-400 focus:outline-none"
+                      className="w-full rounded-xl border border-slate-700/80 bg-slate-950/75 px-4 py-3 text-base text-white placeholder:text-slate-500 transition focus:border-cyan-400 focus:outline-none sm:text-sm"
                     />
                   </div>
 
@@ -266,7 +266,7 @@ export function ContactSection() {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="name@company.com"
-                      className="w-full rounded-xl border border-slate-700/80 bg-slate-950/75 px-4 py-3 text-sm text-white placeholder:text-slate-500 transition focus:border-cyan-400 focus:outline-none"
+                      className="w-full rounded-xl border border-slate-700/80 bg-slate-950/75 px-4 py-3 text-base text-white placeholder:text-slate-500 transition focus:border-cyan-400 focus:outline-none sm:text-sm"
                     />
                   </div>
                 </div>
@@ -288,7 +288,7 @@ export function ContactSection() {
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
                     placeholder="Share details on financial analysis, FP&A collaboration, or inquiries..."
-                    className="w-full resize-y rounded-xl border border-slate-700/80 bg-slate-950/75 px-4 py-3 text-sm text-white placeholder:text-slate-500 transition focus:border-cyan-400 focus:outline-none"
+                    className="w-full resize-y rounded-xl border border-slate-700/80 bg-slate-950/75 px-4 py-3 text-base text-white placeholder:text-slate-500 transition focus:border-cyan-400 focus:outline-none sm:text-sm"
                   />
                 </div>
 

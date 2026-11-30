@@ -21,6 +21,7 @@ import {
   kpiAnalyticsQuarterly,
   varianceByCategory,
 } from '@/lib/data/dashboards';
+import { useViewportCapabilities } from '@/lib/hooks/useViewportCapabilities';
 import {
   formatSampleCurrency,
   formatSignedPercent,
@@ -227,7 +228,7 @@ export function BudgetVsActualPanel({ unit }: ChartProps) {
       </div>
 
       {/* Chart */}
-      <div className="h-[320px] w-full">
+      <div className="h-[260px] w-full sm:h-[320px]">
         <ResponsiveContainer width="100%" height="100%">
           {viewMode === 'revenue_expense' ? (
             <BarChart data={data} margin={{ top: 10, right: 12, left: 0, bottom: 0 }}>
@@ -355,7 +356,7 @@ export function FinancialForecastingPanel({ unit }: ChartProps) {
         </div>
       </div>
 
-      <div className="h-[320px] w-full">
+      <div className="h-[260px] w-full sm:h-[320px]">
         <ResponsiveContainer width="100%" height="100%">
           <ComposedChart data={slicedData} margin={{ top: 10, right: 12, left: 0, bottom: 0 }}>
             <defs>
@@ -420,6 +421,7 @@ export function FinancialForecastingPanel({ unit }: ChartProps) {
 
 /* ---------------- DASHBOARD 03: VARIANCE ANALYSIS ---------------- */
 export function VarianceAnalysisPanel({ unit }: ChartProps) {
+  const { isMobile } = useViewportCapabilities();
   const [selectedCategory, setSelectedCategory] = useState(varianceByCategory[0].category);
   const activeRow =
     varianceByCategory.find((row) => row.category === selectedCategory) ??
@@ -433,21 +435,24 @@ export function VarianceAnalysisPanel({ unit }: ChartProps) {
   return (
     <div className="space-y-6">
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-        <div className="h-[320px] w-full lg:col-span-7">
+        <div className="h-[270px] w-full sm:h-[320px] lg:col-span-7">
           <ResponsiveContainer width="100%" height="100%">
             <BarChart
               data={varianceByCategory}
               layout="vertical"
-              margin={{ top: 6, right: 18, left: 10, bottom: 0 }}
+              margin={{ top: 6, right: 14, left: 4, bottom: 0 }}
             >
               <CartesianGrid strokeDasharray="3 3" stroke="rgba(148,163,184,0.12)" horizontal={false} />
               <XAxis type="number" stroke="#94a3b8" fontSize={11} tickLine={false} axisLine={false} tickFormatter={(v) => formatAxisTick(Number(v), unit)} />
               <YAxis
                 type="category"
                 dataKey="category"
-                width={136}
+                width={isMobile ? 98 : 136}
                 stroke="#cbd5e1"
-                fontSize={11}
+                fontSize={isMobile ? 10 : 11}
+                tickFormatter={(val: string) =>
+                  isMobile && val.length > 14 ? `${val.slice(0, 13)}…` : val
+                }
                 tickLine={false}
                 axisLine={false}
               />
@@ -569,7 +574,7 @@ export function KpiAnalyticsPanel({ unit }: ChartProps) {
         </div>
       </div>
 
-      <div className="h-[320px] w-full">
+      <div className="h-[270px] w-full sm:h-[320px]">
         <ResponsiveContainer width="100%" height="100%">
           <ComposedChart data={kpiAnalyticsQuarterly} margin={{ top: 10, right: 12, left: 0, bottom: 0 }}>
             <CartesianGrid strokeDasharray="3 3" stroke="rgba(148,163,184,0.12)" vertical={false} />

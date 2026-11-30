@@ -10,7 +10,7 @@ export function Footer() {
   };
 
   return (
-    <footer className="relative border-t border-slate-800/80 bg-[#03050d] py-12">
+    <footer className="relative border-t border-slate-800/80 bg-[#03050d] pt-12 pb-[max(3rem,env(safe-area-inset-bottom))]">
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
         <div className="flex flex-col justify-between gap-8 md:flex-row md:items-center">
           {/* Identity & Animated Financial Horizon Signal */}

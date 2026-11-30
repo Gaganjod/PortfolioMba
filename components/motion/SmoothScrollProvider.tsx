@@ -14,7 +14,9 @@ interface SmoothScrollProviderProps {
 export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReducedMotion) {
+    const isCoarsePointer = window.matchMedia('(pointer: coarse)').matches;
+    // Keep native 120Hz touch momentum scrolling on iPhone & Android devices
+    if (prefersReducedMotion || isCoarsePointer) {
       return;
     }
 
@@ -22,7 +24,6 @@ export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
       duration: 1.15,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
-      touchMultiplier: 1.4,
     });
 
     lenis.on('scroll', ScrollTrigger.update);

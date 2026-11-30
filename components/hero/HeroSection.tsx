@@ -38,7 +38,7 @@ export function HeroSection() {
   return (
     <section
       id="home"
-      className="relative flex min-h-screen w-full items-center overflow-hidden bg-[#040711] pt-24 pb-20 sm:pt-28"
+      className="relative flex min-h-[100svh] w-full flex-col justify-center overflow-hidden bg-[#040711] pt-24 pb-12 sm:pt-28 sm:pb-24"
     >
       {/* Subtle architectural coordinate backdrop */}
       <div className="financial-grid-bg pointer-events-none absolute inset-0 opacity-60 [mask-image:radial-gradient(ellipse_at_68%_45%,black_25%,transparent_80%)]" />
@@ -201,7 +201,7 @@ export function HeroSection() {
         type="button"
         onClick={() => scrollToSection('about')}
         aria-label="Scroll down to About section"
-        className="group absolute bottom-7 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-2 text-slate-400 transition hover:text-cyan-300"
+        className="group relative z-10 mx-auto mt-10 flex flex-col items-center gap-2 text-slate-400 transition hover:text-cyan-300 sm:mt-0 sm:absolute sm:bottom-7 sm:left-1/2 sm:-translate-x-1/2"
       >
         <span className="font-mono-tabular text-[10px] tracking-[0.26em] uppercase">
           Explore Universe
